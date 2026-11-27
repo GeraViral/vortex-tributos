@@ -1,0 +1,21 @@
+{
+  "name": "vortex-tributos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Calculadora da reforma tributária (CBS, IBS e Imposto Seletivo) pra dono de negócio, em cima da calculadora oficial da Receita Federal.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/",
+    "calcular": "node scripts/calcular.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}

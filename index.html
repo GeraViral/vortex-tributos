@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Vórtex Tributos · CBS, IBS e Imposto Seletivo</title>
+    <meta name="description" content="Calcule a CBS, o IBS e o Imposto Seletivo das suas vendas com a calculadora oficial da Receita Federal." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b0f14'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23d4f53c' font-family='Arial' font-weight='700'>%25</text></svg>" />
+    <script>
+      // aplica o tema antes de pintar (sem piscar)
+      try { const t = localStorage.getItem("vt:tema"); if (t) document.documentElement.dataset.tema = t; } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+      <div class="topo-dentro">
+        <a class="marca" id="marca" href="#" aria-label="Início"></a>
+        <nav class="abas" id="abas" aria-label="Seções">
+          <button data-aba="simular" class="on" aria-current="page"><span class="ic" data-ic="calc"></span><span>Simular</span></button>
+          <button data-aba="planilha"><span class="ic" data-ic="tabela"></span><span>Planilha</span></button>
+          <button data-aba="consultar"><span class="ic" data-ic="busca"></span><span>Classificações</span></button>
+          <button data-aba="sobre"><span class="ic" data-ic="livro"></span><span>Entenda</span></button>
+        </nav>
+        <div class="topo-fim">
+          <button class="status" id="status" type="button" title="Situação da calculadora"><span class="ponto"></span><span id="status-txt">Conectando…</span></button>
+          <button class="icone-botao" id="tema" type="button" aria-label="Trocar entre tema claro e escuro"></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="faixa" id="faixa" role="status" hidden></div>
+
+    <main id="conteudo">
+      <!-- SIMULAR -->
+      <section class="aba on" id="aba-simular" aria-labelledby="t-simular">
+        <div class="intro">
+          <p class="sobretitulo">Reforma tributária · LC 214/2025</p>
+          <h1 id="t-simular">Quanto de imposto vai <em>nessa venda</em>?</h1>
+          <p>CBS, IBS e Imposto Seletivo calculados pela calculadora oficial da Receita Federal.</p>
+        </div>
+
+        <div class="grade">
+          <form class="cartao formulario" id="form-simular" autocomplete="off" novalidate>
+            <div class="passo"><span class="n">1</span><h2>O que você vende</h2></div>
+
+            <div class="alternar" role="radiogroup" aria-label="Tipo de venda">
+              <label><input type="radio" name="natureza" value="produto" checked /><span>Produto</span></label>
+              <label><input type="radio" name="natureza" value="servico" /><span>Serviço</span></label>
+            </div>
+
+            <div class="campo" id="campo-codigo">
+              <label for="codigo"><span id="rotulo-codigo">Código NCM</span><span class="dica" tabindex="0" data-dica="Os 8 dígitos que identificam o produto. Estão na nota de compra ou no cadastro do produto.">?</span></label>
+              <div class="entrada"><input id="codigo" name="codigo" inputmode="numeric" placeholder="0000.00.00" aria-describedby="desc-codigo" /><span class="entrada-estado" id="estado-codigo"></span></div>
+              <p class="ajuda" id="desc-codigo">Está na nota de compra ou no cadastro do produto.</p>
+            </div>
+
+            <div class="campo" id="campo-classe">
+              <label for="classe">Classificação tributária<span class="dica" tabindex="0" data-dica="O cClassTrib diz como a venda é tributada: integral, com redução (30%, 60%…), alíquota zero, isenção. Na dúvida, pergunte ao contador.">?</span></label>
+              <div id="combo-classe"></div>
+              <div class="atalhos" id="atalhos-classe" aria-label="Classificações mais usadas"></div>
+              <p class="ajuda" id="desc-classe"></p>
+            </div>
+
+            <div class="campo" id="campo-valor">
+              <label for="valor">Valor da venda</label>
+              <div class="entrada grande"><span class="prefixo">R$</span><input id="valor" name="valor" inputmode="numeric" placeholder="0,00" /></div>
+            </div>
+
+            <div class="passo"><span class="n">2</span><h2>Onde e quando</h2></div>
+
+            <div class="linha">
+              <div class="campo curto"><label for="uf">Estado</label><select id="uf" name="uf"></select></div>
+              <div class="campo" id="campo-municipio"><label for="municipio">Município</label><div id="combo-municipio"></div></div>
+            </div>
+
+            <div class="campo">
+              <label for="data">Data da venda</label>
+              <div class="linha-data">
+                <div class="chips" id="chips-data">
+                  <button type="button" data-data="hoje" class="on">Hoje</button>
+                  <button type="button" data-data="2027">Em 2027</button>
+                </div>
+                <input type="date" id="data" name="data" />
+              </div>
+            </div>
+
+            <fieldset class="aliquotas" id="aliquotas" hidden>
+              <legend>Alíquotas para simular</legend>
+              <p class="ajuda">De 2027 em diante a Receita pede que você informe as alíquotas (as definitivas ainda dependem de resolução do Senado). Já vêm com as últimas publicadas.</p>
+              <div class="linha">
+                <div class="campo"><label for="cbs">CBS</label><div class="entrada"><input id="cbs" name="cbs" inputmode="decimal" /><span class="sufixo">%</span></div></div>
+                <div class="campo"><label for="ibsEstadual">IBS estadual</label><div class="entrada"><input id="ibsEstadual" name="ibsEstadual" inputmode="decimal" /><span class="sufixo">%</span></div></div>
+                <div class="campo"><label for="ibsMunicipal">IBS municipal</label><div class="entrada"><input id="ibsMunicipal" name="ibsMunicipal" inputmode="decimal" /><span class="sufixo">%</span></div></div>
+              </div>
+            </fieldset>
+
+            <button class="botao primario grande" type="submit" id="botao-calcular"><span class="rotulo">Calcular imposto</span><span class="ic" data-ic="seta"></span></button>
+            <p class="erro-form" id="erro-form" role="alert" hidden></p>
+          </form>
+
+          <div class="coluna-resultado">
+            <section class="cartao resultado" id="resultado" aria-live="polite" aria-label="Resultado"></section>
+            <section class="recentes" id="recentes" hidden></section>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANILHA -->
+      <section class="aba" id="aba-planilha" aria-labelledby="t-planilha">
+        <div class="intro">
+          <p class="sobretitulo">Catálogo inteiro</p>
+          <h1 id="t-planilha">O imposto de <em>todos os produtos</em> de uma vez</h1>
+          <p>Suba uma planilha com os seus produtos e serviços e baixe de volta com o imposto de cada linha.</p>
+        </div>
+        <ol class="trilha" id="trilha">
+          <li class="on"><span>1</span><em>Baixe o modelo</em></li>
+          <li><span>2</span><em>Preencha e solte aqui</em></li>
+          <li><span>3</span><em>Calcule</em></li>
+          <li><span>4</span><em>Baixe o resultado</em></li>
+        </ol>
+        <div class="cartao">
+          <label class="solta" id="solta" for="arquivo-csv">
+            <input type="file" id="arquivo-csv" accept=".csv,text/csv" />
+            <span class="solta-ic" data-ic="subir"></span>
+            <strong id="solta-titulo">Solte a planilha aqui</strong>
+            <span id="solta-sub">ou clique pra escolher. Arquivo CSV (no Excel: Salvar como → CSV).</span>
+          </label>
+          <div class="barra-acoes">
+            <button class="botao fantasma" id="baixar-modelo" type="button"><span class="ic" data-ic="baixar"></span>Planilha modelo</button>
+            <div class="contexto" id="contexto-planilha"></div>
+          </div>
+          <div class="progresso" id="progresso" hidden><span></span></div>
+          <div id="resumo-planilha"></div>
+          <div class="barra-tabela" id="barra-tabela" hidden>
+            <div class="chips" id="filtro-planilha">
+              <button type="button" data-f="todas" class="on">Todas</button>
+              <button type="button" data-f="ok">Calculadas</button>
+              <button type="button" data-f="erro">Com erro</button>
+            </div>
+            <div class="acoes">
+              <button class="botao primario" id="calcular-planilha" type="button">Calcular tudo</button>
+              <button class="botao" id="baixar-resultado" type="button" hidden><span class="ic" data-ic="baixar"></span>Baixar resultado</button>
+            </div>
+          </div>
+          <div class="tabela-rolagem" id="tabela-rolagem" hidden><table id="tabela-planilha"></table></div>
+        </div>
+      </section>
+
+      <!-- CONSULTAR -->
+      <section class="aba" id="aba-consultar" aria-labelledby="t-consultar">
+        <div class="intro">
+          <p class="sobretitulo">Tabela oficial</p>
+          <h1 id="t-consultar">Qual é a <em>classificação</em> da sua venda?</h1>
+          <p>Toda venda leva uma classificação tributária (cClassTrib). Ela define se o imposto é cheio, reduzido ou zero.</p>
+        </div>
+        <div class="busca-grande"><span data-ic="busca"></span><input id="busca-classe" type="search" placeholder="Busque por assunto ou código: saúde, educação, cesta básica, 200028…" aria-label="Buscar classificação" /></div>
+        <div class="chips rolaveis" id="filtro-classes"></div>
+        <p class="contagem" id="contagem-classes"></p>
+        <div class="lista-classes" id="lista-classes-consulta"></div>
+        <div class="centro"><button class="botao" id="mais-classes" type="button" hidden>Mostrar mais</button></div>
+      </section>
+
+      <!-- ENTENDA -->
+      <section class="aba" id="aba-sobre" aria-labelledby="t-sobre">
+        <div class="intro">
+          <p class="sobretitulo">Em 2 minutos</p>
+          <h1 id="t-sobre">O que muda com a <em>reforma tributária</em></h1>
+          <p>Cinco tributos sobre o consumo viram dois, cobrados do mesmo jeito no país inteiro.</p>
+        </div>
+
+        <div class="cartao mapa" aria-label="O que sai e o que entra">
+          <div class="mapa-cab"><span class="rotulo-mini">Sai</span><span></span><span class="rotulo-mini">Entra</span></div>
+          <div class="mapa-linha t-cbs">
+            <div class="mapa-lado sai">
+              <div><b>PIS e Cofins</b><span class="selo-mini">acabam em 2027</span></div>
+              <p>Contribuições federais sobre o faturamento.</p>
+            </div>
+            <span class="mapa-seta" data-ic="seta"></span>
+            <div class="mapa-lado entra">
+              <div><b>CBS</b><span class="selo-mini">federal</span></div>
+              <p>Contribuição sobre Bens e Serviços. Uma alíquota só, cobrada pela União.</p>
+            </div>
+          </div>
+          <div class="mapa-linha t-mun">
+            <div class="mapa-lado sai">
+              <div><b>ICMS e ISS</b><span class="selo-mini">acabam em 2033</span></div>
+              <p>O imposto do estado sobre mercadorias e o da cidade sobre serviços.</p>
+            </div>
+            <span class="mapa-seta" data-ic="seta"></span>
+            <div class="mapa-lado entra">
+              <div><b>IBS</b><span class="selo-mini">estados e municípios</span></div>
+              <p>Imposto sobre Bens e Serviços. Vai pro estado e pra cidade de quem compra.</p>
+            </div>
+          </div>
+          <div class="mapa-linha t-is">
+            <div class="mapa-lado sai">
+              <div><b>IPI</b><span class="selo-mini">zerado em quase tudo</span></div>
+              <p>Imposto federal sobre produtos industrializados.</p>
+            </div>
+            <span class="mapa-seta" data-ic="seta"></span>
+            <div class="mapa-lado entra">
+              <div><b>Imposto Seletivo</b><span class="selo-mini">novo</span></div>
+              <p>Só sobre o que faz mal à saúde ou ao meio ambiente, como cigarro e bebida alcoólica.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="titulo-secao">A transição, ano a ano</h2>
+        <div class="cartao">
+          <ol class="etapas" id="etapas">
+            <li data-de="2026" data-ate="2026"><span class="etapa-ponto"></span><span class="etapa-ano">2026</span><b>Ano de teste</b><p>CBS e IBS começam a aparecer nas notas.</p></li>
+            <li data-de="2027" data-ate="2028"><span class="etapa-ponto"></span><span class="etapa-ano">2027</span><b>A CBS entra de vez</b><p>PIS e Cofins deixam de existir e o Imposto Seletivo começa.</p></li>
+            <li data-de="2029" data-ate="2032"><span class="etapa-ponto"></span><span class="etapa-ano">2029 a 2032</span><b>ICMS e ISS vão saindo</b><p>Diminuem um pouco a cada ano enquanto o IBS sobe.</p></li>
+            <li data-de="2033" data-ate="9999"><span class="etapa-ponto"></span><span class="etapa-ano">2033</span><b>Modelo completo</b><p>ICMS e ISS deixam de existir.</p></li>
+          </ol>
+        </div>
+
+        <h2 class="titulo-secao">O que você precisa saber</h2>
+        <div class="faq">
+          <details open><summary>O imposto é "por fora". O que isso quer dizer?</summary><p>CBS e IBS são somados ao valor da venda, em vez de ficarem embutidos no preço como o ICMS. Por isso o simulador mostra o <b>preço final ao cliente</b>: valor mais tributo.</p></details>
+          <details><summary>Como funciona o crédito?</summary><p>O imposto que a sua empresa paga nas compras vira crédito pra abater o imposto das vendas. O simulador mostra o débito de cada venda; o crédito entra na apuração do mês, com o contador.</p></details>
+          <details><summary>Por que de 2027 em diante eu preciso informar as alíquotas?</summary><p>A Receita só cadastrou as alíquotas de referência de 2026. As definitivas dependem de resolução do Senado. O simulador preenche com as últimas publicadas e você pode trocar pra testar cenários.</p></details>
+          <details><summary>De onde vêm os números?</summary><p>Este site não tem regra de imposto própria. Ele envia a venda pra <b>calculadora oficial da Receita Federal</b>, feita com o Serpro e publicada em código aberto em novembro de 2026. É a mesma regra que valida as notas fiscais.</p></details>
+          <details><summary>Serve pro Simples Nacional?</summary><p>Este simulador calcula o regime regular. O Simples tem uma calculadora própria da Receita, ainda em versão de teste.</p></details>
+        </div>
+
+        <div class="cartao fontes">
+          <h3>Fontes</h3>
+          <ul>
+            <li><a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">Calculadora oficial do regime regular (Receita Federal, GitHub)</a></li>
+            <li><a href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional" target="_blank" rel="noopener">Calculadora do Simples Nacional (Receita Federal, GitHub)</a></li>
+            <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">Lei Complementar 214/2025</a></li>
+          </ul>
+          <p class="ajuda" id="versao-detalhe"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape" id="rodape"></footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
