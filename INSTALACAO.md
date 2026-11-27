@@ -7,7 +7,7 @@
 - Opcional: Docker ou uma conta no Railway, se quiser a calculadora própria (sem limite de chamadas).
 
 ## Passo a passo
-1. `git clone https://github.com/matheustillimt-tech/vortex-tributos.git` e `cd vortex-tributos`
+1. `git clone https://github.com/GeraViral/vortex-tributos.git` e `cd vortex-tributos`
 2. `npm install`
 3. `npm test` (tem que passar tudo)
 4. `npm run dev` e abra http://localhost:5191
