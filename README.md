@@ -15,7 +15,7 @@ Tributos coloca uma tela de dono de negócio na frente dela:
 - **Consultar classificação:** as mais de 200 classificações (cClassTrib) vigentes, com redução,
   crédito e notas fiscais em que valem. Busca por palavra ("saúde", "cesta básica").
 - **XML da NF-e:** gera o grupo de tributação IBS/CBS pronto pra conferir com o emissor de notas.
-- **Feito pra usar:** tema claro e escuro, celular, busca de cidade e de classificação por palavra, histórico das
+- **Feito pra usar:** celular, busca de cidade e de classificação por palavra, histórico das
   últimas simulações, link pra compartilhar uma simulação e aviso com nova tentativa quando a Receita pausa.
 - **No Claude Code:** pergunte "quanto de imposto vai nessa planilha?" e ele calcula (veja `CLAUDE.md`).
 

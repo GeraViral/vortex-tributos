@@ -76,7 +76,7 @@ export function criarCombo(raiz, { placeholder = "", vazio = "Nada encontrado", 
   const idLista = `${id || raiz.id}-lista`;
   raiz.innerHTML = `
     <span class="combo-ic">${icone.busca}</span>
-    <input type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${idLista}" autocomplete="off" spellcheck="false" placeholder="${esc(placeholder)}" ${id ? `id="${id}"` : ""} />
+    <input type="text" role="combobox" autocorrect="off" autocapitalize="off" aria-expanded="false" aria-autocomplete="list" aria-controls="${idLista}" autocomplete="off" spellcheck="false" placeholder="${esc(placeholder)}" ${id ? `id="${id}"` : ""} />
     <button type="button" class="combo-limpar" aria-label="Limpar" hidden>${icone.x}</button>
     <ul class="combo-lista" role="listbox" id="${idLista}" hidden></ul>`;
   const input = $("input", raiz), lista = $("ul", raiz), limpar = $(".combo-limpar", raiz);

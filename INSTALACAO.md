@@ -22,7 +22,7 @@
 
 ## Checklist antes de dizer que está pronto
 - [ ] No topo aparece "Receita 1.x" com a bolinha verde (passe o mouse pra ver a data das tabelas).
-- [ ] Tema claro e escuro (botão da lua/sol) e a tela do celular (barra de navegação embaixo) estão certos.
+- [ ] No celular: barra de navegação embaixo, nada estourando para o lado (inclusive o campo de data no iPhone) e, ao calcular com campo vazio, a tela vai até o campo que falta.
 - [ ] Simulação de exemplo (NCM 84713012, classificação 000001, R$ 1.000) mostra CBS, IBS estadual e municipal.
 - [ ] Uma classificação com redução (ex.: 200028, serviço de educação, NBS 122011200) mostra a alíquota cheia riscada e a reduzida.
 - [ ] Combinação errada (ex.: NCM 02013000 com 200035) mostra o erro da Receita em português, sem travar.

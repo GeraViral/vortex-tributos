@@ -66,7 +66,7 @@ async function descreverCodigo() {
   } catch (e) {
     if (meu !== pedidoCodigo) return;
     est.innerHTML = "";
-    if (e.status === 404) { desc.textContent = "Não achei esse código nas tabelas da Receita. Confira os dígitos."; campo.classList.add("invalido"); }
+    if (e.status === 404) { campo.dataset.erro = "Não achei esse código nas tabelas da Receita. Confira os dígitos."; campo.classList.add("invalido"); }
     else desc.textContent = "Não consegui conferir o código agora. Você pode calcular mesmo assim.";
   }
 }
@@ -148,15 +148,16 @@ function linkDaSimulacao() {
 // ---------- calcular ----------
 function validar() {
   const erros = [];
-  const marca = (id, ruim) => $(id).classList.toggle("invalido", ruim);
+  // a mensagem aparece no próprio campo (data-erro), não só no aviso lá embaixo
+  const marca = (id, ruim, msg) => { const c = $(id); c.classList.toggle("invalido", ruim); c.dataset.erro = msg; };
   const tam = ehProduto() ? 8 : 9;
-  const c1 = codigoLimpo().length !== tam; marca("#campo-codigo", c1);
+  const c1 = codigoLimpo().length !== tam; marca("#campo-codigo", c1, ehProduto() ? "Digite os 8 dígitos do NCM" : "Digite os 9 dígitos do NBS");
   if (c1) erros.push(ehProduto() ? "o NCM (8 dígitos)" : "o NBS (9 dígitos)");
-  const c2 = !comboClasse.valor; marca("#campo-classe", c2);
+  const c2 = !comboClasse.valor; marca("#campo-classe", c2, "Escolha uma classificação na lista");
   if (c2) erros.push("a classificação tributária");
-  const c3 = !(paraNumero(f("valor").value) > 0); marca("#campo-valor", c3);
+  const c3 = !(paraNumero(f("valor").value) > 0); marca("#campo-valor", c3, "Digite o valor da venda");
   if (c3) erros.push("o valor da venda");
-  const c4 = !comboMunicipio.valor; marca("#campo-municipio", c4);
+  const c4 = !comboMunicipio.valor; marca("#campo-municipio", c4, "Escolha a cidade na lista");
   if (c4) erros.push("o município");
   return erros;
 }
@@ -168,7 +169,11 @@ form.addEventListener("submit", async (e) => {
   if (faltando.length) {
     aviso.hidden = false;
     aviso.textContent = `Falta preencher ${faltando.join(", ").replace(/, ([^,]*)$/, " e $1")}.`;
-    form.querySelector(".invalido input, .invalido select")?.focus();
+    // leva a pessoa até o primeiro campo que falta (no celular ele costuma estar fora da tela)
+    const primeiro = form.querySelector(".campo.invalido");
+    // rolagem direta, sem animação: no iPhone o teclado abrindo interrompia a rolagem suave
+    primeiro?.scrollIntoView({ behavior: "auto", block: "center" });
+    primeiro?.querySelector("input, select")?.focus({ preventScroll: true });
     return;
   }
   aviso.hidden = true;

@@ -15,19 +15,6 @@ $("#marca").innerHTML = config.logo
 $("#rodape").textContent = config.rodape;
 $$("[data-ic]").forEach((el) => (el.innerHTML = icone[el.dataset.ic] || ""));
 
-// ---------- tema ----------
-const escuroAgora = () => (document.documentElement.dataset.tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro")) === "escuro";
-function pintarTema() { $("#tema").innerHTML = escuroAgora() ? icone.sol : icone.lua; }
-$("#tema").onclick = () => {
-  transicao(() => {
-    const novo = escuroAgora() ? "claro" : "escuro";
-    document.documentElement.dataset.tema = novo;
-    try { localStorage.setItem("vt:tema", novo); } catch { /* sem espaço */ }
-    pintarTema();
-  });
-};
-pintarTema();
-
 // ---------- abas ----------
 const ABAS = ["simular", "planilha", "consultar", "sobre"];
 function abrirAba(nome, empurrar = true) {

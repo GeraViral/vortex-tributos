@@ -3,14 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <title>Vórtex Tributos · CBS, IBS e Imposto Seletivo</title>
     <meta name="description" content="Calcule a CBS, o IBS e o Imposto Seletivo das suas vendas com a calculadora oficial da Receita Federal." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b0f14'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23d4f53c' font-family='Arial' font-weight='700'>%25</text></svg>" />
-    <script>
-      // aplica o tema antes de pintar (sem piscar)
-      try { const t = localStorage.getItem("vt:tema"); if (t) document.documentElement.dataset.tema = t; } catch {}
-    </script>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
@@ -27,7 +23,6 @@
         </nav>
         <div class="topo-fim">
           <button class="status" id="status" type="button" title="Situação da calculadora"><span class="ponto"></span><span id="status-txt">Conectando…</span></button>
-          <button class="icone-botao" id="tema" type="button" aria-label="Trocar entre tema claro e escuro"></button>
         </div>
       </div>
     </header>
@@ -54,7 +49,7 @@
 
             <div class="campo" id="campo-codigo">
               <label for="codigo"><span id="rotulo-codigo">Código NCM</span><span class="dica" tabindex="0" data-dica="Os 8 dígitos que identificam o produto. Estão na nota de compra ou no cadastro do produto.">?</span></label>
-              <div class="entrada"><input id="codigo" name="codigo" inputmode="numeric" placeholder="0000.00.00" aria-describedby="desc-codigo" /><span class="entrada-estado" id="estado-codigo"></span></div>
+              <div class="entrada"><input id="codigo" autocomplete="off" autocorrect="off" spellcheck="false" name="codigo" inputmode="numeric" placeholder="0000.00.00" aria-describedby="desc-codigo" /><span class="entrada-estado" id="estado-codigo"></span></div>
               <p class="ajuda" id="desc-codigo">Está na nota de compra ou no cadastro do produto.</p>
             </div>
 
@@ -67,7 +62,7 @@
 
             <div class="campo" id="campo-valor">
               <label for="valor">Valor da venda</label>
-              <div class="entrada grande"><span class="prefixo">R$</span><input id="valor" name="valor" inputmode="numeric" placeholder="0,00" /></div>
+              <div class="entrada grande"><span class="prefixo">R$</span><input id="valor" autocomplete="off" autocorrect="off" spellcheck="false" name="valor" inputmode="numeric" placeholder="0,00" /></div>
             </div>
 
             <div class="passo"><span class="n">2</span><h2>Onde e quando</h2></div>
@@ -92,9 +87,9 @@
               <legend>Alíquotas para simular</legend>
               <p class="ajuda">De 2027 em diante a Receita pede que você informe as alíquotas (as definitivas ainda dependem de resolução do Senado). Já vêm com as últimas publicadas.</p>
               <div class="linha">
-                <div class="campo"><label for="cbs">CBS</label><div class="entrada"><input id="cbs" name="cbs" inputmode="decimal" /><span class="sufixo">%</span></div></div>
-                <div class="campo"><label for="ibsEstadual">IBS estadual</label><div class="entrada"><input id="ibsEstadual" name="ibsEstadual" inputmode="decimal" /><span class="sufixo">%</span></div></div>
-                <div class="campo"><label for="ibsMunicipal">IBS municipal</label><div class="entrada"><input id="ibsMunicipal" name="ibsMunicipal" inputmode="decimal" /><span class="sufixo">%</span></div></div>
+                <div class="campo"><label for="cbs">CBS</label><div class="entrada"><input id="cbs" autocomplete="off" autocorrect="off" spellcheck="false" name="cbs" inputmode="decimal" /><span class="sufixo">%</span></div></div>
+                <div class="campo"><label for="ibsEstadual">IBS estadual</label><div class="entrada"><input id="ibsEstadual" autocomplete="off" autocorrect="off" spellcheck="false" name="ibsEstadual" inputmode="decimal" /><span class="sufixo">%</span></div></div>
+                <div class="campo"><label for="ibsMunicipal">IBS municipal</label><div class="entrada"><input id="ibsMunicipal" autocomplete="off" autocorrect="off" spellcheck="false" name="ibsMunicipal" inputmode="decimal" /><span class="sufixo">%</span></div></div>
               </div>
             </fieldset>
 
