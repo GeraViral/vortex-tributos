@@ -40,7 +40,6 @@ async function conferir() {
     const app = String(v.versaoApp || "").split("-")[0];
     $("#status-txt").textContent = `Receita ${app}`;
     $("#status").title = `Calculadora oficial ${v.versaoApp} · tabelas de ${dataBR(v.dataVersaoDb)}`;
-    $("#versao-detalhe").textContent = `Em uso agora: calculadora ${v.versaoApp}, tabelas ${v.versaoDb} de ${dataBR(v.dataVersaoDb)}.`;
     if (classes.reserva) classes.carregar(hoje()).catch(() => {});
   } catch { /* o estado já mudou em api.js */ }
 }
