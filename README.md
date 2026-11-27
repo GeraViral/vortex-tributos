@@ -1,5 +1,7 @@
 # Vórtex Tributos
 
+**Demonstração no ar:** https://vortex-tributos.vercel.app
+
 **Quanto de CBS, IBS e Imposto Seletivo vai em cada venda, calculado pela calculadora oficial da Receita Federal.**
 
 Em novembro de 2026 a Receita Federal publicou no GitHub, em código aberto (licença MIT, feito com o Serpro),
