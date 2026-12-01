@@ -56,7 +56,11 @@ export function montarItem(item, numero, aliquotas) {
   if (!ncm && !nbs) erros.push("informe o NCM (produto) ou o NBS (serviço)");
   if (ncm && ncm.length !== 8) erros.push("NCM tem 8 dígitos");
   if (nbs && nbs.length !== 9) erros.push("NBS tem 9 dígitos");
-  if (!/^\d{6}$/.test(cClassTrib) || cClassTrib === "000000") erros.push("classificação tributária (cClassTrib) tem 6 dígitos");
+  // mensagem pra leigo: diz o que falta ou sobra, sem o nome técnico do campo
+  const digitosClasse = soDigitos(item.cClassTrib).length;
+  if (!digitosClasse) erros.push("Falta a classificação tributária (6 números)");
+  else if (digitosClasse > 6) erros.push(`A classificação precisa ter 6 números. Aqui tem ${digitosClasse}.`);
+  else if (cClassTrib === "000000") erros.push("A classificação 000000 não existe");
   if (!(valor > 0)) erros.push("valor precisa ser maior que zero");
   if (erros.length) return { erros };
 
